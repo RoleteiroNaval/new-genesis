@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NEXUS // Hub Pessoal de Reinício — Dev / IA / Hacker</title>
+<meta name="description" content="Hub pessoal de imersão: missões, certificados, skills, arsenal de IAs, IDEs, LLMs grátis, freelance e workflow cinematográfico." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060a;
+    --bg-2:#0a0d14;
+    --panel:#0d111a;
+    --line:rgba(0,255,225,.14);
+    --line-2:rgba(255,255,255,.06);
+    --text:#d7e3ec;
+    --muted:#7a8794;
+    --cyan:#00ffe1;
+    --mag:#ff3df0;
+    --amber:#ffb547;
+    --green:#39ff88;
+    --red:#ff4d6d;
+    --grad: linear-gradient(135deg,#00ffe1 0%,#7a5cff 50%,#ff3df0 100%);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(122,92,255,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(0,255,225,.12), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(255,61,240,.12), transparent 60%),
+      var(--bg);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* grid background */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(0,255,225,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,225,.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 80%);
+  }
+  /* scanlines */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px);
+    mix-blend-mode:overlay;
+  }
+  .wrap{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:28px 22px 80px}
+  /* nav */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(10,13,20,.6);backdrop-filter: blur(12px)}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .brand b{font-weight:800;letter-spacing:.18em}
+  .brand small{color:var(--muted);font-size:11px}
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
+  nav.tabs button{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;
+    padding:9px 12px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--muted);cursor:pointer;text-transform:uppercase;transition:.2s
+  }
+  nav.tabs button:hover{color:var(--text);border-color:var(--line)}
+  nav.tabs button.active{color:#04121b;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 24px rgba(0,255,225,.35)}
+
+  /* HERO */
+  .hero{margin-top:28px;border:1px solid var(--line);border-radius:18px;padding:42px 38px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(13,17,26,.85),rgba(5,6,10,.85))}
+  .hero h1{font-size:clamp(38px,7vw,86px);line-height:.95;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);letter-spacing:.3em;margin:0 0 18px;text-transform:uppercase}
+  .hero p.lead{color:#aab6c2;max-width:780px;font-size:17px;line-height:1.55}
+  .hero .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .stat{border:1px solid var(--line-2);border-radius:12px;padding:14px;background:rgba(5,6,10,.5)}
+  .stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:22px;color:#fff}
+  .stat span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .hero .corner{position:absolute;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.25em}
+  .hero .corner.tl{top:14px;left:18px}
+  .hero .corner.tr{top:14px;right:18px;color:var(--mag)}
+  .hero .corner.br{bottom:14px;right:18px;color:var(--green)}
+  .hero .corner.bl{bottom:14px;left:18px}
+
+  /* sections */
+  section.tab{display:none;margin-top:26px;animation:fade .35s ease}
+  section.tab.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .section-title{display:flex;align-items:baseline;gap:14px;margin:6px 4px 18px}
+  .section-title h2{font-size:28px;margin:0;letter-spacing:-.01em}
+  .section-title .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:.25em;text-transform:uppercase}
+  .section-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  .grid{display:grid;gap:14px}
+  .g-2{grid-template-columns:repeat(2,1fr)}
+  .g-3{grid-template-columns:repeat(3,1fr)}
+  .g-4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.g-2,.g-3,.g-4{grid-template-columns:1fr 1fr}.hero .stats{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.g-2,.g-3,.g-4{grid-template-columns:1fr}.hero{padding:28px 22px}.hero .stats{grid-template-columns:1fr}}
+
+  .card{
+    position:relative;border:1px solid var(--line-2);border-radius:14px;padding:18px;background:linear-gradient(180deg,rgba(13,17,26,.7),rgba(10,13,20,.7));
+    transition:.25s;overflow:hidden
+  }
+  .card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 14px 40px -20px rgba(0,255,225,.5)}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 120px at var(--mx,50%) var(--my,0%), rgba(0,255,225,.08), transparent 60%);pointer-events:none;opacity:0;transition:.3s}
+  .card:hover::before{opacity:1}
+  .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .card h3 .badge{font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 7px;border-radius:5px;background:rgba(0,255,225,.12);color:var(--cyan);letter-spacing:.2em;text-transform:uppercase}
+  .card p{margin:6px 0 12px;color:#9fadbc;font-size:14px;line-height:1.5}
+  .card .meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em}
+  .card a.btn{display:inline-block;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none;color:var(--cyan);border:1px solid var(--line);padding:7px 10px;border-radius:8px;letter-spacing:.18em;text-transform:uppercase}
+  .card a.btn:hover{background:var(--cyan);color:#04121b}
+
+  /* mission list */
+  .mission{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line-2);border-radius:12px;background:rgba(10,13,20,.6);margin-bottom:10px}
+  .mission .num{font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:14px;min-width:48px;letter-spacing:.1em}
+  .mission .body{flex:1}
+  .mission .body b{display:block;font-size:16px;margin-bottom:4px}
+  .mission .body span{color:var(--muted);font-size:13px}
+  .check{
+    width:22px;height:22px;border:1.5px solid var(--line);border-radius:6px;flex-shrink:0;cursor:pointer;display:grid;place-items:center;transition:.2s;background:transparent
+  }
+  .check.done{background:var(--cyan);border-color:var(--cyan)}
+  .check.done::after{content:"✓";color:#04121b;font-weight:800;font-size:14px}
+
+  /* progress */
+  .prog{height:6px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden;margin-top:6px}
+  .prog > i{display:block;height:100%;background:var(--grad);width:0;transition:.5s}
+
+  /* terminal block */
+  .terminal{
+    border:1px solid var(--line);border-radius:14px;background:#04060a;font-family:'JetBrains Mono',monospace;font-size:13px;padding:0;overflow:hidden
+  }
+  .terminal .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#0a0d14;border-bottom:1px solid var(--line-2)}
+  .terminal .bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .terminal .bar i:nth-child(1){background:#ff5f56}
+  .terminal .bar i:nth-child(2){background:#ffbd2e}
+  .terminal .bar i:nth-child(3){background:#27c93f}
+  .terminal .bar span{margin-left:auto;color:var(--muted);font-size:11px}
+  .terminal pre{margin:0;padding:18px 20px;line-height:1.65;color:#bcd}
+  .terminal .c{color:var(--cyan)} .m{color:var(--mag)} .g{color:var(--green)} .y{color:var(--amber)} .mt{color:var(--muted)}
+
+  /* infinite marquee */
+  .marquee{overflow:hidden;border:1px solid var(--line-2);border-radius:12px;padding:14px 0;margin-top:18px;background:rgba(10,13,20,.5)}
+  .marquee .track{display:flex;gap:38px;white-space:nowrap;animation:scroll 35s linear infinite;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);letter-spacing:.12em}
+  .marquee .track span b{color:var(--cyan)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line-2);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.15em}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <b>NEXUS_HUB</b><br><small>v1.0 // PERSONAL OS — reboot.life()</small>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="dashboard" class="active">[01] Dashboard</button>
+      <button data-tab="missions">[02] Missões</button>
+      <button data-tab="certs">[03] Certificados</button>
+      <button data-tab="skills">[04] Skills</button>
+      <button data-tab="arsenal">[05] Arsenal IA</button>
+      <button data-tab="ides">[06] IDEs & LLMs</button>
+      <button data-tab="stack">[07] Stack & Deploy</button>
+      <button data-tab="work">[08] Trabalho</button>
+      <button data-tab="workflow">[09] Workflow</button>
+      <button data-tab="setup">[10] Setup Máquina</button>
+    </nav>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="tab active" id="dashboard">
+    <div class="hero">
+      <span class="corner tl">// SYSTEM ONLINE</span>
+      <span class="corner tr">USER: OPERATOR_01</span>
+      <span class="corner bl">UPLINK: SECURE</span>
+      <span class="corner br">STATUS: REBORN</span>
+      <p class="kicker">/ reboot · reskill · rebuild /</p>
+      <h1>Format the past.<br><span class="grad">Boot the future.</span></h1>
+      <p class="lead">Hub pessoal de imersão. Um único cockpit para missões diárias, certificados, skills full-stack, arsenal de IAs, LLMs gratuitos, IDEs, frameworks de animação cinematográfica e plataformas de trabalho. Tudo que preciso pra recomeçar do zero — organizado como uma sala de comando.</p>
+
+      <div class="stats">
+        <div class="stat"><b id="s-miss">0/12</b><span>Missões</span></div>
+        <div class="stat"><b id="s-cert">0/8</b><span>Certificados</span></div>
+        <div class="stat"><b id="s-skill">42</b><span>Skills mapeadas</span></div>
+        <div class="stat"><b id="s-tool">60+</b><span>Tools no arsenal</span></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          <span>// <b>SPLINE</b> · 3D interactive</span>
+          <span>// <b>UNICORN STUDIO</b> · futuristic FX</span>
+          <span>// <b>FRAMER</b> · portfolio</span>
+          <span>// <b>RIVE</b> · UI animations</span>
+          <span>// <b>GSAP + ScrollTrigger</b> · cinematic scroll</span>
+          <span>// <b>LENIS</b> · smooth scroll</span>
+          <span>// <b>KIMI K2</b> · long-context LLM</span>
+          <span>// <b>LM STUDIO</b> · local LLMs</span>
+          <span>// <b>OPENROUTER</b> · model gateway</span>
+          <span>// <b>CURSOR</b> · AI IDE</span>
+          <!-- duplicate for seamless loop -->
+          <span>// <b>SPLINE</b> · 3D interactive</span>
+          <span>// <b>UNICORN STUDIO</b> · futuristic FX</span>
+          <span>// <b>FRAMER</b> · portfolio</span>
+          <span>// <b>RIVE</b> · UI animations</span>
+          <span>// <b>GSAP + ScrollTrigger</b> · cinematic scroll</span>
+          <span>// <b>LENIS</b> · smooth scroll</span>
+          <span>// <b>KIMI K2</b> · long-context LLM</span>
+          <span>// <b>LM STUDIO</b> · local LLMs</span>
+          <span>// <b>OPENROUTER</b> · model gateway</span>
+          <span>// <b>CURSOR</b> · AI IDE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:34px"><span class="tag">// QUICK_ACCESS</span><h2>Atalhos do Operador</h2><span class="line"></span></div>
+    <div class="grid g-4">
+      <div class="card" onclick="go('missions')"><h3>Missões <span class="badge">daily</span></h3><p>Roteiro do zero ao deploy. Checklist diário.</p><span class="meta">→ /missions</span></div>
+      <div class="card" onclick="go('arsenal')"><h3>Arsenal IA <span class="badge">core</span></h3><p>Todas as IAs, agentes e skills que vou orquestrar.</p><span class="meta">→ /arsenal</span></div>
+      <div class="card" onclick="go('ides')"><h3>LLMs Free <span class="badge">free</span></h3><p>OpenRouter, Kimi, LM Studio, FreeLLM Playground.</p><span class="meta">→ /ides</span></div>
+      <div class="card" onclick="go('work')"><h3>Trabalho <span class="badge">money</span></h3><p>Online.Jobs, Whop, Kwork, Sideshift, 20conto…</p><span class="meta">→ /work</span></div>
+    </div>
+  </section>
+
+  <!-- MISSIONS -->
+  <section class="tab" id="missions">
+    <div class="section-title"><span class="tag">// PROTOCOL_REBOOT</span><h2>Missões — Reboot da Vida</h2><span class="line"></span></div>
+    <div class="card" style="margin-bottom:18px">
+      <h3>Progresso geral</h3>
+      <div class="prog"><i id="prog"></i></div>
+      <p class="meta" id="prog-text" style="margin-top:8px">0% completo</p>
+    </div>
+    <div id="mission-list"></div>
+  </section>
+
+  <!-- CERTS -->
+  <section class="tab" id="certs">
+    <div class="section-title"><span class="tag">// CREDENTIALS</span><h2>Certificados a Conquistar</h2><span class="line"></span></div>
+    <div class="grid g-2" id="certs-grid"></div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="tab" id="skills">
+    <div class="section-title"><span class="tag">// SKILL_MATRIX</span><h2>Full-Stack Skill Matrix</h2><span class="line"></span></div>
+    <div class="grid g-4" id="skills-grid"></div>
+  </section>
+
+  <!-- ARSENAL -->
+  <section class="tab" id="arsenal">
+    <div class="section-title"><span class="tag">// PRODUCTION_ARSENAL</span><h2>Arsenal de Produção — IA, Agentes & Skills</h2><span class="line"></span></div>
+
+    <h3 style="margin:18px 4px 10px;letter-spacing:-.01em">★ Top 5 — Sick Websites (cursor / menu FX / 3D / scroll cinematográfico)</h3>
+    <div class="grid g-3" id="sick-grid"></div>
+
+    <h3 style="margin:30px 4px 10px;letter-spacing:-.01em">★ Agentes & Skills GitHub que você vai usar</h3>
+    <div class="grid g-3" id="agents-grid"></div>
+
+    <h3 style="margin:30px 4px 10px;letter-spacing:-.01em">★ Geradores de mídia / vídeo / IA criativa</h3>
+    <div class="grid g-3" id="creative-grid"></div>
+  </section>
+
+  <!-- IDES -->
+  <section class="tab" id="ides">
+    <div class="section-title"><span class="tag">// IDE_AND_LLM</span><h2>IDEs, OpenRouters & LLMs Grátis</h2><span class="line"></span></div>
+
+    <h3 style="margin:18px 4px 10px">IDEs com IA</h3>
+    <div class="grid g-3" id="ide-grid"></div>
+
+    <h3 style="margin:30px 4px 10px">LLMs Free / Gateways</h3>
+    <div class="grid g-3" id="llm-grid"></div>
+
+    <h3 style="margin:30px 4px 10px">Como usar Kimi (kimi.com/code)</h3>
+    <div class="card">
+      <p>Kimi K2 é o LLM da Moonshot com janela de contexto enorme (128k+) e modo <b>Kimi Code</b> — pensado pra trabalhar em repositórios inteiros, ler múltiplos arquivos e gerar/editar código com referência cruzada. Combinação ideal com Cursor e Claude Code.</p>
+      <ol style="color:#aab6c2;line-height:1.7;padding-left:18px">
+        <li>Acesse <b>kimi.com/code</b> e faça login (Google).</li>
+        <li>Crie um novo projeto e arraste a pasta do repositório (ou cole URL do GitHub).</li>
+        <li>Use prompts longos com contexto — ele aguenta. Ex: cole seu <span style="color:var(--cyan)">CLAUDE.md</span> + arquivos-chave juntos.</li>
+        <li>Para Cursor: vá em <b>Settings → Models → Custom</b>, adicione endpoint OpenAI-compatível do Kimi (Moonshot API) com sua key.</li>
+        <li>Para OpenRouter: selecione <code>moonshotai/kimi-k2</code> como modelo padrão pra tarefas de leitura de codebase grande.</li>
+      </ol>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.kimi.com/code">→ Abrir Kimi Code</a>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="tab" id="stack">
+    <div class="section-title"><span class="tag">// INFRA</span><h2>Stack — Deploy, DB, Hosting</h2><span class="line"></span></div>
+    <h3 style="margin:18px 4px 10px">Hospedagem Grátis</h3>
+    <div class="grid g-4" id="host-grid"></div>
+    <h3 style="margin:30px 4px 10px">Banco de Dados</h3>
+    <div class="grid g-4" id="db-grid"></div>
+    <h3 style="margin:30px 4px 10px">Frameworks & Libs principais</h3>
+    <div class="grid g-4" id="fw-grid"></div>
+  </section>
+
+  <!-- WORK -->
+  <section class="tab" id="work">
+    <div class="section-title"><span class="tag">// INCOME_STREAMS</span><h2>Plataformas de Trabalho</h2><span class="line"></span></div>
+    <div class="grid g-3" id="work-grid"></div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="tab" id="workflow">
+    <div class="section-title"><span class="tag">// CINEMATIC_WORKFLOW</span><h2>Workflow — Sites Cinematográficos com IA</h2><span class="line"></span></div>
+
+    <div class="grid g-2">
+      <div class="card">
+        <h3>1 · A Bíblia do Projeto <span class="badge">CLAUDE.md</span></h3>
+        <p>Não deixe a IA adivinhar. Antes de escrever uma linha, escreva as regras.</p>
+        <div class="terminal" style="margin-top:10px">
+          <div class="bar"><i></i><i></i><i></i><span>CLAUDE.md</span></div>
+<pre><span class="mt"># RULES</span>
+<span class="c">stack</span>: Next.js + Tailwind
+<span class="c">install</span>: gsap, gsap/ScrollTrigger, lenis
+<span class="m">rule_01</span>: toda animação de scroll → Lenis
+<span class="m">rule_02</span>: movimento de elementos → GSAP
+<span class="m">rule_03</span>: easing default → power3.out / expo
+<span class="m">rule_04</span>: NUNCA gerar componentes até o brief estar pronto
+<span class="g">tone</span>: cinematográfico, lento com intenção</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2 · Hero Cinematográfico</h3>
+        <p>Vídeo em loop fullscreen + texto com reveal GSAP + indicador de scroll que desaparece. Tensão antes da interação.</p>
+        <div class="terminal" style="margin-top:10px"><div class="bar"><i></i><i></i><i></i><span>prompt.md</span></div>
+<pre><span class="c">prompt</span>: "Hero fullscreen com video em loop no bg.
+Texto surge via GSAP <span class="y">.from({y:60,opacity:0,duration:1.2,ease:'power3.out'})</span>.
+Indicador de scroll desaparece ao descer.
+Objetivo: tensão visual antes do usuário interagir."</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3 · Scroll com olhar de câmera</h3>
+        <p>Pin scroll com ScrollTrigger. Elementos entram em sequência. 0.2s entre cada. Ease <code>power3.out</code>.</p>
+      </div>
+
+      <div class="card">
+        <h3>4 · Resolvendo o caos mobile</h3>
+        <p>Lenis x ScrollTrigger costuma conflitar. Peça pra IA <b>analisar o CLAUDE.md</b> antes de tocar — sem alterar a estética desktop.</p>
+      </div>
+
+      <div class="card">
+        <h3>5 · Refinamento artístico</h3>
+        <p>Qualquer transição &lt; 0.6s → estende. Qualquer ease ≠ power3/expo → substitui. Lento, com intenção.</p>
+      </div>
+
+      <div class="card">
+        <h3>6 · Stack visual de assinatura</h3>
+        <p><b>Spline</b> (3D) + <b>Unicorn Studio</b> (FX) + <b>Rive</b> (UI motion) + <b>GSAP</b> (timeline) + <b>Lenis</b> (scroll) + <b>Framer</b> (portfolio rápido).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section class="tab" id="setup">
+    <div class="section-title"><span class="tag">// MACHINE_INIT</span><h2>Setup — Máquina Monstruosa (Win + Linux)</h2><span class="line"></span></div>
+
+    <div class="grid g-2">
+      <div class="terminal">
+        <div class="bar"><i></i><i></i><i></i><span>windows-setup.ps1</span></div>
+<pre><span class="mt"># WinGet — instalação em lote</span>
+winget install <span class="c">Git.Git</span>
+winget install <span class="c">Microsoft.VisualStudioCode</span>
+winget install <span class="c">Anysphere.Cursor</span>
+winget install <span class="c">OpenJS.NodeJS.LTS</span>
+winget install <span class="c">Python.Python.3.12</span>
+winget install <span class="c">Docker.DockerDesktop</span>
+winget install <span class="c">Microsoft.PowerToys</span>
+winget install <span class="c">Microsoft.WindowsTerminal</span>
+winget install <span class="c">GitHub.cli</span>
+winget install <span class="c">Vercel.Vercel</span>
+winget install <span class="c">Obsidian.Obsidian</span>
+winget install <span class="c">LMStudio.LMStudio</span>
+winget install <span class="c">Ollama.Ollama</span>
+winget install <span class="c">Spotify.Spotify</span>
+
+<span class="mt"># WSL2 + Ubuntu</span>
+wsl --install -d Ubuntu</pre>
+      </div>
+
+      <div class="terminal">
+        <div class="bar"><i></i><i></i><i></i><span>linux-setup.sh</span></div>
+<pre><span class="mt"># Ubuntu / WSL — base</span>
+sudo apt update && sudo apt -y upgrade
+sudo apt install -y git curl wget build-essential zsh tmux
+
+<span class="mt"># Node via nvm</span>
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+nvm install --lts && npm i -g pnpm bun vercel
+
+<span class="mt"># Python + uv</span>
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+<span class="mt"># Docker</span>
+curl -fsSL https://get.docker.com | sh
+
+<span class="mt"># Ollama (LLMs locais)</span>
+curl -fsSL https://ollama.com/install.sh | sh
+ollama pull llama3.1 && ollama pull qwen2.5-coder
+
+<span class="mt"># Oh-My-Zsh</span>
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"</pre>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Hardening & Hábitos</h3>
+      <p style="color:#aab6c2">1Password / Bitwarden · GitHub SSH keys · Backup automático no GitHub a cada commit · Dotfiles em repo privado · <b>CLAUDE.md</b> versionado em todo projeto · Notion/Obsidian como segundo cérebro · <b>Pomodoro 50/10</b> · Deep work 4h/dia inegociável.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>// NEXUS_HUB v1.0 — built solo · for solo</span>
+    <span>STATUS: <span style="color:var(--green)">●</span> ONLINE</span>
+  </footer>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const MISSIONS = [
+  ["00","Backup completo + formatar Windows e instalar dual-boot Ubuntu"],
+  ["01","Rodar windows-setup.ps1 e linux-setup.sh (aba Setup)"],
+  ["02","Criar conta no GitHub Pro + SSH keys + dotfiles repo"],
+  ["03","Instalar Cursor + Claude Code + configurar OpenRouter key"],
+  ["04","Criar CLAUDE.md template e versionar em todo projeto"],
+  ["05","Estudar GSAP + ScrollTrigger + Lenis (1 projeto cinematográfico)"],
+  ["06","Construir portfolio em Framer / Next.js + deploy Vercel"],
+  ["07","Publicar 3 projetos open-source no GitHub (com READMEs caprichados)"],
+  ["08","Tirar 1º certificado: freeCodeCamp Responsive Web Design"],
+  ["09","Criar perfis em Online.Jobs, Kwork, Whop, Vinteconto"],
+  ["10","Primeiro freelance entregue + recebido"],
+  ["11","Lançar 1 produto digital próprio (template / SaaS micro / agente IA)"]
+];
+
+const CERTS = [
+  ["freeCodeCamp","Responsive Web Design (HTML+CSS)","https://www.freecodecamp.org/learn/2022/responsive-web-design/"],
+  ["freeCodeCamp","JavaScript Algorithms & Data Structures","https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/"],
+  ["freeCodeCamp","Front End Development Libraries (React)","https://www.freecodecamp.org/learn/front-end-development-libraries/"],
+  ["The Odin Project","Full Stack JavaScript Path","https://www.theodinproject.com/paths/full-stack-javascript"],
+  ["Harvard CS50","CS50x — Intro to Computer Science (edX)","https://cs50.harvard.edu/x/"],
+  ["Harvard CS50","CS50W — Web with Python & JS","https://cs50.harvard.edu/web/"],
+  ["Google","Cybersecurity Professional Certificate (Coursera)","https://www.coursera.org/professional-certificates/google-cybersecurity"],
+  ["Microsoft / GitHub","GitHub Foundations","https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/"]
+];
+
+const SKILLS = [
+  ["FRONTEND",["HTML5","CSS3","JavaScript ES6+","TypeScript","React","Next.js","Tailwind","GSAP","Framer Motion","Three.js"]],
+  ["BACKEND",["Node.js","Bun","Python","FastAPI","Express","Hono","Edge Functions","REST","GraphQL","WebSockets"]],
+  ["DATABASE",["PostgreSQL","Supabase","MongoDB","Redis","SQLite","Prisma","Drizzle"]],
+  ["DEVOPS / IA",["Git/GitHub","Docker","Vercel","Cloudflare","CI/CD","Ollama","LM Studio","OpenRouter","Prompt Eng","Agent Design"]]
+];
+
+const SICK = [
+  ["Spline","Cenas 3D interativas no navegador (sem código)","https://spline.design","3D"],
+  ["Unicorn Studio","Animações futuristas WebGL drag-and-drop","https://unicorn.studio","FX"],
+  ["Framer","Sites e portfolios cinematográficos","https://www.framer.com","SITE"],
+  ["Rive","Animações de UI interativas (state machines)","https://rive.app","UI"],
+  ["GSAP + ScrollTrigger","Timeline pro de animação premium","https://gsap.com","CORE"],
+  ["Lenis","Smooth scroll usado pela Awwwards","https://lenis.darkroom.engineering","SCROLL"]
+];
+
+const AGENTS = [
+  ["Understand-Anything","Transforma qualquer codebase em knowledge graph interativo","https://understand-anything.com"],
+  ["CodeGraph","Knowledge graph pré-indexado pra Claude/Cursor/Codex","https://colbymchenry.github.io/codegraph/"],
+  ["Taste-Skill","Skill que dá bom gosto à IA (anti-slop de UI)","https://tasteskill.dev"],
+  ["Academic Research Skills","Workflow research → write → review → revise → finalize","https://github.com/crucify020v/academic-research-skills"],
+  ["MoneyPrinterTurbo","Vídeos curtos (Reels/Shorts/TikTok) gerados por IA","https://github.com/harry0703/MoneyPrinterTurbo"],
+  ["500-AI-ML-DL Projects","500 projetos com código pra portfolio","https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code"]
+];
+
+const CREATIVE = [
+  ["Runway","Geração e edição de vídeo AI","https://runwayml.com"],
+  ["Pika","Geração de vídeo curto","https://pika.art"],
+  ["Suno","Música original AI","https://suno.com"],
+  ["ElevenLabs","Voz e dublagem AI","https://elevenlabs.io"],
+  ["Leonardo.AI","Imagens AI estilizadas","https://leonardo.ai"],
+  ["Midjourney","Arte AI premium","https://midjourney.com"]
+];
+
+const IDES = [
+  ["Cursor","IDE com IA nativa (Claude, GPT, Kimi via custom)","https://cursor.com"],
+  ["VS Code + Cline/Continue","Setup grátis com agentes open-source","https://code.visualstudio.com"],
+  ["Zed","Editor moderno colaborativo com IA","https://zed.dev"],
+  ["Windsurf (Codeium)","IDE agente da Codeium","https://codeium.com/windsurf"],
+  ["JetBrains AI","Suite completa com Junie agent","https://www.jetbrains.com/ai/"],
+  ["Claude Code","Agente CLI da Anthropic — terminal-first","https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview"]
+];
+
+const LLMS = [
+  ["OpenRouter","Gateway p/ centenas de modelos — créditos free em vários","https://openrouter.ai"],
+  ["LM Studio","Roda LLMs localmente com UI bonita (Win/Mac/Linux)","https://lmstudio.ai"],
+  ["FreeLLM Playground","Testa LLMs free sem login","https://freellmplayground.com"],
+  ["Kimi (Moonshot)","Kimi K2 + Kimi Code — janela gigante","https://www.kimi.com/code"],
+  ["Groq","Inferência ultrarrápida (Llama, Mixtral) free tier","https://groq.com"],
+  ["Together AI","Modelos open-source com free credits","https://together.ai"],
+  ["Hugging Face","Inference API + Spaces","https://huggingface.co"],
+  ["Ollama","Roda modelos locais via CLI","https://ollama.com"],
+  ["Google AI Studio","Gemini 2.5 Pro free tier generoso","https://aistudio.google.com"]
+];
+
+const HOST = [
+  ["Vercel","Deploy Next.js / static / serverless (free)","https://vercel.com"],
+  ["Netlify","JAMstack + forms + functions","https://netlify.com"],
+  ["Cloudflare Pages","Workers + Pages com free generoso","https://pages.cloudflare.com"],
+  ["GitHub Pages","Estático direto do repo","https://pages.github.com"],
+  ["Render","Web services + DBs free tier","https://render.com"],
+  ["Fly.io","Apps globais free tier","https://fly.io"],
+  ["InfinityFree","PHP/MySQL grátis (legacy)","https://infinityfree.com"],
+  ["Surge","Deploy estático via CLI","https://surge.sh"]
+];
+
+const DB = [
+  ["Supabase","Postgres + Auth + Storage + Edge","https://supabase.com"],
+  ["Neon","Postgres serverless free","https://neon.tech"],
+  ["Turso","SQLite distribuído (libSQL)","https://turso.tech"],
+  ["PlanetScale","MySQL serverless","https://planetscale.com"],
+  ["MongoDB Atlas","Mongo free 512MB","https://mongodb.com/atlas"],
+  ["Upstash","Redis + Kafka serverless","https://upstash.com"],
+  ["Firebase","Realtime DB + Auth (Google)","https://firebase.google.com"],
+  ["Convex","Backend reativo TS-first","https://convex.dev"]
+];
+
+const FW = [
+  ["Next.js","React framework full-stack","https://nextjs.org"],
+  ["Astro","Static + islands ultra-rápido","https://astro.build"],
+  ["SvelteKit","DX leve e veloz","https://kit.svelte.dev"],
+  ["Tailwind CSS","Utility-first CSS","https://tailwindcss.com"],
+  ["shadcn/ui","Componentes copy-paste premium","https://ui.shadcn.com"],
+  ["Motion (Framer)","Animações declarativas React","https://motion.dev"],
+  ["Three.js","WebGL 3D","https://threejs.org"],
+  ["Hono","Web framework edge-first","https://hono.dev"]
+];
+
+const WORK = [
+  ["Online.Jobs","Vagas remotas (foco Filipinas + global)","https://online.jobs"],
+  ["Sideshift","Side projects + trocas","https://sideshift.app"],
+  ["Whop","Marketplace de produtos digitais e comunidades","https://whop.com"],
+  ["Kwork","Marketplace de microsserviços (US$10+)","https://kwork.com"],
+  ["Pros Marketplace","Marketplace de profissionais","https://prosmarketplace.com"],
+  ["Vinte Conto (BR)","Microsserviços R$20 — entrada rápida","https://vinteconto.com.br"],
+  ["Upwork","Freelance global clássico","https://upwork.com"],
+  ["Fiverr","Gigs digitais","https://fiverr.com"],
+  ["Contra","Independent professional network","https://contra.com"]
+];
+
+/* ============ RENDER ============ */
+const $ = id => document.getElementById(id);
+const card = (title,desc,href,badge,meta) => `
+  <div class="card">
+    <h3>${title}${badge?` <span class="badge">${badge}</span>`:''}</h3>
+    <p>${desc}</p>
+    ${meta?`<div class="meta">${meta}</div>`:''}
+    ${href?`<a class="btn" target="_blank" rel="noopener" href="${href}">→ Abrir</a>`:''}
+  </div>`;
+
+$('certs-grid').innerHTML = CERTS.map(c=>card(c[1],`Emissor: <b style="color:#fff">${c[0]}</b>`,c[2],c[0].split(' ')[0],'')).join('');
+$('skills-grid').innerHTML = SKILLS.map(s=>`
+  <div class="card"><h3>${s[0]} <span class="badge">${s[1].length}</span></h3>
+    <p>${s[1].map(x=>`<span style="display:inline-block;margin:3px 4px 0 0;padding:4px 8px;border:1px solid var(--line-2);border-radius:6px;font-size:12px;font-family:'JetBrains Mono',monospace;color:#cfe">${x}</span>`).join('')}</p>
+  </div>`).join('');
+$('sick-grid').innerHTML = SICK.map(s=>card(s[0],s[1],s[2],s[3])).join('');
+$('agents-grid').innerHTML = AGENTS.map(s=>card(s[0],s[1],s[2],'GIT')).join('');
+$('creative-grid').innerHTML = CREATIVE.map(s=>card(s[0],s[1],s[2],'AI')).join('');
+$('ide-grid').innerHTML = IDES.map(s=>card(s[0],s[1],s[2],'IDE')).join('');
+$('llm-grid').innerHTML = LLMS.map(s=>card(s[0],s[1],s[2],'LLM')).join('');
+$('host-grid').innerHTML = HOST.map(s=>card(s[0],s[1],s[2],'DEPLOY')).join('');
+$('db-grid').innerHTML = DB.map(s=>card(s[0],s[1],s[2],'DB')).join('');
+$('fw-grid').innerHTML = FW.map(s=>card(s[0],s[1],s[2],'FW')).join('');
+$('work-grid').innerHTML = WORK.map(s=>card(s[0],s[1],s[2],'$$$')).join('');
+
+/* Missions w/ localStorage */
+const done = new Set(JSON.parse(localStorage.getItem('nexus_missions')||'[]'));
+function renderMissions(){
+  $('mission-list').innerHTML = MISSIONS.map(([n,t])=>`
+    <div class="mission">
+      <span class="num">M_${n}</span>
+      <div class="body"><b>${t}</b><span>${done.has(n)?'Concluído':'Pendente'}</span></div>
+      <div class="check ${done.has(n)?'done':''}" data-n="${n}"></div>
+    </div>`).join('');
+  $('mission-list').querySelectorAll('.check').forEach(el=>{
+    el.onclick=()=>{ const n=el.dataset.n; done.has(n)?done.delete(n):done.add(n);
+      localStorage.setItem('nexus_missions',JSON.stringify([...done])); renderMissions(); updateStats(); };
+  });
+}
+function updateStats(){
+  const pct = Math.round(done.size/MISSIONS.length*100);
+  $('prog').style.width = pct+'%';
+  $('prog-text').textContent = pct+'% completo · '+done.size+'/'+MISSIONS.length+' missões';
+  $('s-miss').textContent = done.size+'/'+MISSIONS.length;
+}
+renderMissions(); updateStats();
+
+/* Tabs */
+function go(id){
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+
+/* (cursor customizado removido — estava bloqueando cliques no preview) */
+
+/* Card glow follow */
+document.addEventListener('mousemove',e=>{
+  document.querySelectorAll('.card').forEach(c=>{
+    const r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+</script>
+</body>
+</html>
